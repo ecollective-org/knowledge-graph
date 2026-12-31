@@ -47,7 +47,6 @@ One person holds every maintainer seat today (decided 2026-09-23, "for now"). A 
 therefore has one signatory in practice; the fourteen-day window still applies, because it is
 what gives a future maintainer a say.
 
-<<<<<<< HEAD
 #### Bot identities (`SPEC.md` §9.3, EKG-SPEC-62)
 
 The registered identities are the ones in the table: `diy-degree-curation`, `instructos-mapping`
@@ -65,12 +64,6 @@ records itself as a human reviewer (EKG-SPEC-63). The one thing that differs is 
 commons carries the original producer forward (`provenance.source: ai` with the model and prompt,
 or `contributor:<handle>` for a person), so a maintainer reviewing the pull request sees who
 proposed the content, not only which service relayed it.
-=======
-`opendegree-commons` is unusual in one way: Open Degree is both the publisher and the operator of
-that identity. A proposal it opens is reviewed against `SPEC.md` §9.4 exactly as any other
-product's, by a maintainer and never by the bot, and the bot is never a reviewer of record
-(EKG-SPEC-63). Operating the identity confers no standing that another product's bot lacks.
->>>>>>> origin/main
 
 ### Open Degree moderators
 
