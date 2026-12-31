@@ -1106,9 +1106,17 @@ This is absolute and has no exception for consent, anonymization, or aggregation
 
 ### 9.2 Pull request format
 
-**EKG-SPEC-60** One pull request per proposal. A proposal is one node with its resources, or one
-coherent batch of resources for a single existing node. A pull request that mixes unrelated nodes
-MUST be rejected on sight.
+**EKG-SPEC-60** One pull request per proposal. A proposal is one node with its resources, one
+coherent batch of resources for a single existing node, or one **unit**. A pull request that mixes
+unrelated nodes MUST be rejected on sight. *Amended 2026-12-31 (decision record 0005): the unit.*
+
+A unit is up to 15 outcomes of one domain that are taught together, each connected to another
+outcome of the unit or of the published graph by a prerequisite, with their resources and any
+course, assessment and credential built on them. A unit pull request MUST list every entity it adds
+or changes, MUST have been checked against §9.4 by a reviewer other than its author before it is
+opened, and MUST stay separable: a reviewer may decline one entity, which is then removed or
+reduced to a stub, without declining the rest. A person still decides, as for any proposal
+(EKG-SPEC-88).
 
 **EKG-SPEC-61** Required in every contribution pull request:
 

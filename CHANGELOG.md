@@ -7,6 +7,11 @@ All notable changes to `@ecollective/knowledge-graph`. The format follows
 
 ### Changed
 
+- EKG-SPEC-60 admits a **unit** as one proposal: up to 15 connected outcomes of one domain with
+  their resources, course, assessment and credential, reviewed together and declinable one by one
+  (`docs/decisions/0005-unit-proposals.md`). No package change.
+- `GOVERNANCE.md`: the bot-identities passage had been committed with merge-conflict markers; the
+  fuller of the two versions stands.
 - `GOVERNANCE.md` publishes Open Degree's review SLA on inbound contribution pull requests (a
   first response within 7 days, a decision within 14, then an issue here for the arbiter),
   decided by the owner on 2026-09-23 and published on Open Degree's governance page. `SPEC.md`
