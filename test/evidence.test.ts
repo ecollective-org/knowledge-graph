@@ -35,12 +35,23 @@ describe('evidence aggregates (SPEC §10, evidence/v1)', () => {
     expect(EVIDENCE_K).toBe(50);
   });
 
-  it('accepts the file DIY Degree publishes today, with warnings for the envelope fields required from 0.5.0', () => {
-    const live = { schemaVersion: 'evidence/v1', generatedAt: '2026-09-20T04:00:30.361Z', licence: 'CC0-1.0', k: 50, window: { from: null, to: '2026-09-20T04:00:30.361Z' }, nodesConsidered: 0, nodesPublished: 0, nodes: [] };
-    const result = validateEvidenceReport(live);
-    expect(result.errors).toEqual([]);
-    expect(result.ok).toBe(true);
-    expect(result.warnings.map((w) => [w.rule, w.path])).toEqual([['V-33', 'publisher'], ['V-33', 'licence']]);
+  it('V-33 refuses a file without publisher or license, and the withdrawn licence spelling (EKG-SPEC-169)', () => {
+    const old = { schemaVersion: 'evidence/v1', generatedAt: '2026-09-20T04:00:30.361Z', licence: 'CC0-1.0', k: 50, window: { from: null, to: '2026-09-20T04:00:30.361Z' }, nodesConsidered: 0, nodesPublished: 0, nodes: [] };
+    const result = validateEvidenceReport(old);
+    expect(result.errors.map((e) => [e.rule, e.severity, e.path])).toEqual([['V-33', 'error', 'publisher'], ['V-33', 'error', 'licence']]);
+    expect(result.warnings).toEqual([]);
+    expect(result.ok).toBe(false);
+
+    const { license: _license, ...unlicensed } = clone(report);
+    expect(validateEvidenceReport(unlicensed).errors.map((e) => [e.rule, e.path])).toEqual([['V-33', 'license']]);
+    const { publisher: _publisher, ...anonymous } = clone(report);
+    expect(validateEvidenceReport(anonymous).errors.map((e) => [e.rule, e.path])).toEqual([['V-33', 'publisher']]);
+    expect(validateEvidenceReport({ ...clone(report), licence: 'CC0-1.0' }).errors.map((e) => [e.rule, e.path])).toEqual([['V-33', 'licence']]);
+  });
+
+  it('accepts an empty rollup, the file DIY Degree publishes before any topic reaches k', () => {
+    const live = { schemaVersion: 'evidence/v1', publisher: 'diydegree', license: 'CC0-1.0', generatedAt: '2026-12-27T04:00:30.361Z', k: 50, window: { from: null, to: '2026-12-27T04:00:30.361Z' }, nodesConsidered: 0, nodesPublished: 0, nodes: [] };
+    expect(validateEvidenceReport(live)).toMatchObject({ ok: true, errors: [], warnings: [] });
   });
 
   it('V-33 holds the k floor on every node and resource row, the row count, uniqueness and the window', () => {

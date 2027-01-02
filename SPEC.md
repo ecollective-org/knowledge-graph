@@ -1373,8 +1373,8 @@ nobody was measured; minutes are whole. Every object is closed: a field this sec
 is a validation error, which is how "no free text, no identifier" (EKG-SPEC-68) is enforced.
 *Added in 0.4.0, resolving EKG-OQ-11: this is the shape DIY Degree publishes live and the commons
 reads; the 0.1 example's `learnersN`, fractional rates and `resources[].ekgId` are withdrawn.
-`publisher` and `license` are required; a 0.4 validator reports their absence, and the older
-`licence` spelling, as warnings, and treats them as errors from 0.5.0.*
+`publisher` and `license` are required, and the older `licence` spelling is not accepted: a file
+that breaks either rule fails V-33. Through 0.4.x the validator only warned.*
 
 ```json
 {
@@ -1459,7 +1459,7 @@ any violation (EKG-SPEC-56).
 | V-30 | An outcome's alignment never names a `program_classification` framework, and one that names an `exam_outline` framework carries `relation` `narrower` or `related` (EKG-SPEC-141/142); the kind comes from the registry. Also run over bundle outcomes. | added 0.2.0 |
 | V-31 | Commons resource file, open layer: every record's `state` is `provisional` or `published`, and no record carries a registered-layer field (`qualityBreakdown`) (EKG-SPEC-163/164). | added 0.3.0 |
 | V-32 | Commons resource file: every record names the file's `outcome` in its `outcomes`; records are sorted by `ekgId` and unique; V-18 runs across the file's records (EKG-SPEC-162). | added 0.3.0 |
-| V-33 | Evidence file only: every node and every resource row describes at least `k` learners (EKG-SPEC-69/72); `nodesPublished` matches the rows; no node or resource appears twice; the window is ordered; `publisher` and `license` are present (a warning through 0.4.x, an error from 0.5.0; EKG-SPEC-169). | added 0.4.0 |
+| V-33 | Evidence file only: every node and every resource row describes at least `k` learners (EKG-SPEC-69/72); `nodesPublished` matches the rows; no node or resource appears twice; the window is ordered; `publisher` and `license` are present, and `licence` is not (EKG-SPEC-169; a warning through 0.4.x, an error since 0.5.0). | added 0.4.0 |
 
 V-25 to V-28 apply to import bundles (§9.7) and are run by the commons importer (EKG-SPEC-129). A
 publisher's build and a consumer's import never see a bundle, so EKG-SPEC-74 is unchanged by them.
