@@ -1,7 +1,8 @@
 # 0006: register the National Standards for Personal Financial Education, codes and links only
 
 - **Status:** proposed, 2027-01-02. The owner agreed to the proposal that day; merging and releasing
-  are the owner's decisions after the comment window.
+  are the owner's decisions after the comment window. The owner confirmed
+  the id `national-personal-finance-2021` the same day.
 - **Changes:** `SPEC.md` §6.2 (one registry row), EKG-SPEC-173 and EKG-SPEC-174 added;
   `src/frameworks.ts`
 - **Kind:** additive (minor, `SPEC.md` §12.1). 7-day comment window; the specification editor and
@@ -86,7 +87,8 @@ ISBN 978-1-7348096-2-6.
 - The owner decides the release. This change does not bump the package version, as the change that
   added the last frameworks (#8) did not. By §12.1 the next release is a minor, 0.5.0, and
   EKG-SPEC-169 and V-33 promise that a missing `publisher` or `license` in an evidence file becomes
-  an error from 0.5.0. That change has to be made, or its date moved, before the tag.
+  an error from 0.5.0. The owner decided on 2027-01-02
+  that this is made first, before the tag (#45, pull request #50).
 - After the release, Open Degree and DIY Degree move their pins.
 - Optional: ask the publishers for written permission to reproduce the text. If given, EKG-SPEC-174
   is amended.
