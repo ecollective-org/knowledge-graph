@@ -51,6 +51,15 @@ describe('buildArtifact (SPEC §8, #3)', () => {
     expect(validateDomainFile(artifact.domains[0]!.file).ok).toBe(true);
   });
 
+  it('adds the registry id to an alignment whose framework name matches exactly (§6.2)', async () => {
+    const entries = source();
+    const outcome = entries.map((e) => e.data as { type: string; slug: string; alignments?: unknown[] }).find((d) => d.type === 'outcome')!;
+    outcome.alignments = [{ framework: 'National Standards for Personal Financial Education', code: 'Saving 8-5' }];
+    const artifact = built(await buildArtifact(entries, BUILD));
+    const node = artifact.domains[0]!.file.nodes.find((n) => n.type === 'outcome' && n.slug === outcome.slug);
+    expect(node).toMatchObject({ alignments: [{ frameworkId: 'national-personal-finance-2021', code: 'Saving 8-5' }] });
+  });
+
   it('emits the manifest of §8.2 and the file layout of EKG-SPEC-43, with checksums that verify (V-24)', async () => {
     const artifact = built(await buildArtifact(source(), BUILD));
     expect(manifest.safeParse(artifact.manifest).success).toBe(true);

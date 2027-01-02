@@ -167,6 +167,21 @@ describe('validateGraph, source mode (SPEC §11)', () => {
     expect(result.ok).toBe(false);
   });
 
+  it('V-22 accepts the National Standards for Personal Financial Education by exact name, with topic-and-number codes (EKG-SPEC-173)', () => {
+    const graph = sourceGraph();
+    const outcome = graph[2] as { alignments: { framework: string; code: string }[] };
+    // The same number under two topics is two standards, and `standards` may be aligned at any relation (V-30).
+    outcome.alignments = [
+      { framework: 'National Standards for Personal Financial Education', code: 'Saving 8-5' },
+      { framework: 'National Standards for Personal Financial Education', code: 'Credit 8-5' },
+    ];
+    const exact = validateGraph(graph);
+    expect(exact.errors).toEqual([]);
+    expect(exact.warnings).toEqual([]);
+    outcome.alignments = [{ framework: 'National standards for personal financial education', code: 'Saving 8-5' }];
+    expect(rules(validateGraph(graph).errors)).toEqual(['V-22']);
+  });
+
   it('V-29 requires every segment outcome to be one of the course\'s outcomes', () => {
     const graph = sourceGraph();
     graph.push({
