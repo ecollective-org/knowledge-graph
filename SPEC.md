@@ -743,6 +743,7 @@ them would make the graph a copy of one jurisdiction's curriculum.
 | `nys-nextgen-math` | NYS Next Generation Mathematics Learning Standards | New York State Education Department | `standards` | `US-NY` | mathematics |
 | `ccss-math` | Common Core State Standards for Mathematics | CCSSO / NGA | `standards` | `US` | mathematics |
 | `ngss` | Next Generation Science Standards | Achieve, Inc. | `standards` | `US` | science |
+| `national-personal-finance-2021` | National Standards for Personal Financial Education | Council for Economic Education / Jump$tart Coalition for Personal Financial Literacy | `standards` | `US` | personal finance |
 | `ob3` | Open Badges 3.0 | 1EdTech | `credential_format` | international | all |
 | `cip-2020` | Classification of Instructional Programs, 2020 | National Center for Education Statistics | `program_classification` | `US` | all |
 | `ap` | Advanced Placement Course and Exam Descriptions | College Board | `exam_outline` | `US` | all |
@@ -754,7 +755,8 @@ them would make the graph a copy of one jurisdiction's curriculum.
 string matches a registry row exactly. A row's `kind` says what the framework is (`standards`,
 `program_classification`, `exam_outline`, `credit_recommendation`, `credential_format`); the
 package's registry also carries each row's `url`. *The last five rows and the `kind`, jurisdiction
-and subject columns were added in 0.2.0.*
+and subject columns were added in 0.2.0. `national-personal-finance-2021` was added after 0.4.1
+([`docs/decisions/0006`](docs/decisions/0006-national-standards-personal-finance.md)).*
 
 **EKG-SPEC-140** A state framework's `frameworkId` follows `<iso-region>-<subject>-<year>`,
 lowercased, with the ISO 3166-2 region code: `us-ny-science-2016`. `nys-nextgen-math` predates the
@@ -770,6 +772,22 @@ nothing about one "I can" statement (V-30).
 `narrower` or `related`, because an outline item is a topic, not one statement (V-30). A
 machine-derived one carries `provenance.source: ai` and is reviewed by a human before the entity
 reaches `proposed` (EKG-SPEC-35).
+
+**EKG-SPEC-173** An alignment to `national-personal-finance-2021` MUST write `code` as the topic
+label the document prints beside the standard, one space, then the number: `Saving 8-5`. The number
+alone is not a code, because numbers repeat across topics (every topic has an `8-1`). The six
+labels are `Earning Income`, `Spending`, `Saving`, `Investing`, `Credit` and `Managing Risk`; the
+fifth topic is headed "Managing Credit", but its standards are labelled `Credit`. A learning outcome
+under a standard adds its letter: `Saving 8-5a`.
+
+**EKG-SPEC-174** The text of the National Standards for Personal Financial Education, its standards
+and its learning outcomes, MUST NOT appear in a graph entity, an import bundle or a commons
+reference entity. An alignment carries the code and a link. Since a reference `standard` requires
+the publisher's own `statement` (§3.9), none is published for this framework; the `framework` record
+itself MAY be. The document's notice allows reproduction for noncommercial educational and research
+purposes only, and curriculum content here is CC BY-SA 4.0 (EKG-SPEC-105), which allows commercial
+use. This is a reading of the notice, not legal advice; the publishers' written permission would be
+grounds to amend this requirement.
 
 ### 6.3 Relation
 

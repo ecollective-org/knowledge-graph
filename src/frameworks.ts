@@ -22,7 +22,7 @@ export interface Framework {
   kind: FrameworkKind;
   /** An ISO 3166 country or ISO 3166-2 region code, or `international`. */
   jurisdiction?: string;
-  /** `mathematics`, `science`, … or `all`. */
+  /** `mathematics`, `science`, `personal finance`, … or `all`. */
   subject?: string;
   url?: string;
 }
@@ -64,6 +64,16 @@ export const FRAMEWORKS: readonly Framework[] = [
     jurisdiction: 'US',
     subject: 'science',
     url: 'https://www.nextgenscience.org/',
+  },
+  {
+    // Codes carry the topic, `Saving 8-5` (EKG-SPEC-173); the standards' text stays out (EKG-SPEC-174).
+    id: 'national-personal-finance-2021',
+    name: 'National Standards for Personal Financial Education',
+    authority: 'Council for Economic Education / Jump$tart Coalition for Personal Financial Literacy',
+    kind: 'standards',
+    jurisdiction: 'US',
+    subject: 'personal finance',
+    url: 'https://www.councilforeconed.org/wp-content/uploads/2021/10/2021-National-Standards-for-Personal-Financial-Education.pdf',
   },
   {
     id: 'ob3',

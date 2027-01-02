@@ -5,6 +5,15 @@ All notable changes to `@ecollective/knowledge-graph`. The format follows
 
 ## Unreleased
 
+### Added
+
+- Framework registry: `national-personal-finance-2021`, the National Standards for Personal
+  Financial Education (Council for Economic Education and Jump$tart Coalition, 2021), kind
+  `standards` (SPEC §6.2; `docs/decisions/0006-national-standards-personal-finance.md`). Codes and
+  links only: EKG-SPEC-173 added (a code names its topic, `Saving 8-5`) and EKG-SPEC-174 added (the
+  standards' text stays out of the graph, bundles and the commons). Additive: no schema, export or
+  validation rule changes, and `SCHEMA_VERSION` stays `0.4.0`.
+
 ### Changed
 
 - EKG-SPEC-60 admits a **unit** as one proposal: up to 15 connected outcomes of one domain with

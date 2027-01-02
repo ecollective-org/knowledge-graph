@@ -57,7 +57,8 @@ through npm trusted publishing; there is no token to keep anywhere.
 │   ├── 0002-adopt-v0.2-commons-and-import-bundles.md
 │   ├── 0003-commons-resource-records.md
 │   ├── 0004-reproducible-builds-and-encoded-etags.md
-│   └── 0005-unit-proposals.md
+│   ├── 0005-unit-proposals.md
+│   └── 0006-national-standards-personal-finance.md
 └── docs/proposals/                            # proposals before adoption
     └── spec-0.2-commons-and-import-bundles.md
 ```
