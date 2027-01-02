@@ -51,16 +51,15 @@ export const evidenceWindow = z
 
 /**
  * `evidence/v1`, the file a product publishes at its per-product URL (EKG-SPEC-70). `publisher`
- * and `license` are required by EKG-SPEC-169; a 0.4 validator reports their absence, and the
- * older `licence` spelling, as warnings so the file DIY Degree already publishes keeps reading,
- * and treats them as errors from 0.5.0.
+ * and `license` are required by EKG-SPEC-169. They stay optional in this schema so that
+ * `validateEvidenceReport` can name the missing field under V-33; a file without them fails.
  */
 export const evidenceReport = z
   .object({
     schemaVersion: z.literal(EVIDENCE_SCHEMA_VERSION),
     publisher: z.string().min(1).optional(),
     license: z.literal(EVIDENCE_LICENSE).optional(),
-    /** Deprecated spelling, accepted through 0.4.x. */
+    /** The withdrawn spelling: still recognised, so the V-33 error can say what to write instead. */
     licence: z.literal(EVIDENCE_LICENSE).optional(),
     k: z.number().int().min(EVIDENCE_K, `k is at least ${EVIDENCE_K} (EKG-SPEC-69) (V-01)`),
     window: evidenceWindow,
@@ -80,7 +79,8 @@ export interface EvidenceReportValidation extends ValidationResult {
 /**
  * Validate an `evidence/v1` file: its shape (V-01, strict objects, whole percents), and V-33: every
  * node and every resource row describes at least `k` learners, `nodesPublished` matches the rows,
- * no node or resource appears twice, and the window is ordered. Errors name the node by ekgId.
+ * no node or resource appears twice, the window is ordered, and `publisher` and `license` are
+ * present (`licence` is not accepted). Errors name the node by ekgId.
  */
 export function validateEvidenceReport(input: unknown): EvidenceReportValidation {
   const parsed = evidenceReport.safeParse(input);
@@ -96,19 +96,16 @@ export function validateEvidenceReport(input: unknown): EvidenceReportValidation
   }
   const report = parsed.data;
   const errors: ValidationError[] = [];
-  const warnings: ValidationError[] = [];
-  const at = (slug: string, ekgIdOf?: string) => (rule: string, message: string, path: string, severity: 'error' | 'warning' = 'error') => {
-    const e: ValidationError = { rule, severity, slug, message, path };
+  const at = (slug: string, ekgIdOf?: string) => (rule: string, message: string, path: string) => {
+    const e: ValidationError = { rule, severity: 'error', slug, message, path };
     if (ekgIdOf) e.ekgId = ekgIdOf;
-    (severity === 'error' ? errors : warnings).push(e);
+    errors.push(e);
   };
   const file = at('(evidence report)');
 
-  if (!report.publisher) file('V-33', 'publisher names the product that published this file (EKG-SPEC-169); required from 0.5.0', 'publisher', 'warning');
-  if (!report.license) {
-    if (report.licence) file('V-33', 'licence is the deprecated spelling; write license (EKG-SPEC-169), required from 0.5.0', 'licence', 'warning');
-    else file('V-33', `license states the CC0 grant (${EVIDENCE_LICENSE}, EKG-SPEC-106); required from 0.5.0`, 'license', 'warning');
-  }
+  if (!report.publisher) file('V-33', 'publisher names the product that published this file (EKG-SPEC-169); it is required', 'publisher');
+  if (report.licence) file('V-33', 'licence is a withdrawn spelling; write license (EKG-SPEC-169)', 'licence');
+  else if (!report.license) file('V-33', `license states the CC0 grant (${EVIDENCE_LICENSE}, EKG-SPEC-106); it is required`, 'license');
   if (report.nodesPublished !== undefined && report.nodesPublished !== report.nodes.length) {
     file('V-33', `nodesPublished is ${report.nodesPublished} but the file has ${report.nodes.length} node rows`, 'nodesPublished');
   }
@@ -128,5 +125,5 @@ export function validateEvidenceReport(input: unknown): EvidenceReportValidation
     });
   });
 
-  return { ok: errors.length === 0, errors, warnings, report };
+  return { ok: errors.length === 0, errors, warnings: [], report };
 }

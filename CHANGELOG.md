@@ -7,6 +7,10 @@ All notable changes to `@ecollective/knowledge-graph`. The format follows
 
 ### Changed
 
+- `validateEvidenceReport`: an `evidence/v1` file without `publisher` or `license`, or with the
+  withdrawn `licence` spelling, is a V-33 **error**; 0.4.x warned (SPEC §10 EKG-SPEC-169, §11 V-33;
+  #45). To be released in 0.5.0, as 0.4.0 announced. The requirement is not new, so only files that
+  were already non-conformant fail. No export or field changes.
 - EKG-SPEC-60 admits a **unit** as one proposal: up to 15 connected outcomes of one domain with
   their resources, course, assessment and credential, reviewed together and declinable one by one
   (`docs/decisions/0005-unit-proposals.md`). No package change.
